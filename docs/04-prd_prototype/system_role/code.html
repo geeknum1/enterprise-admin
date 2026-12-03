@@ -1,0 +1,493 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>角色管理 — enterprise-admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0037B0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#001551',
+        'secondary': '#3F6A00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D2FF9C',
+        'on-secondary-container': '#0F2000',
+        'tertiary': '#7F2500',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDBCF',
+        'on-tertiary-container': '#390C00',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'background': '#F4F4F5',
+        'on-background': '#18181B',
+        'surface': '#F4F4F5',
+        'surface-dim': '#E4E4E7',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FAFAFA',
+        'surface-container': '#F4F4F5',
+        'surface-container-high': '#E4E4E7',
+        'surface-container-highest': '#D4D4D8',
+        'on-surface': '#18181B',
+        'surface-variant': '#E4E4E7',
+        'on-surface-variant': '#52525B',
+        'outline': '#71717A',
+        'outline-variant': '#E4E4E7',
+        'inverse-surface': '#27272A',
+        'inverse-on-surface': '#FAFAFA',
+        'inverse-primary': '#B7C4FF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Mobile/Tablet Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="hidden fixed inset-0 z-30 bg-on-surface/30 lg:hidden"></div>
+
+  <!-- App Shell: Left Sidebar (Verbatim Parity) -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 -translate-x-full lg:translate-x-0 lg:static w-60 shrink-0 bg-surface-container-lowest border-r border-outline-variant min-h-[1024px] flex flex-col justify-between transition-transform duration-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div>
+      <div class="h-14 px-4 border-b border-outline-variant flex items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+          </div>
+          <span data-design-text-token="title-md" class="sidebar-label font-headline text-title-md text-on-surface truncate">enterprise-admin</span>
+        </div>
+        <button id="close-sidebar-btn" type="button" aria-label="关闭导航菜单" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <nav aria-label="主导航" class="p-3 space-y-5">
+        <div class="space-y-1">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg" class="sidebar-label">首页</span>
+          </a>
+        </div>
+
+        <div class="space-y-1">
+          <div class="px-3 py-1">
+            <span data-design-text-token="label-sm" class="sidebar-label font-label text-label-sm text-outline">系统管理</span>
+          </div>
+          <a href="../system-user/UserManagement.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg" class="sidebar-label">用户管理</span>
+          </a>
+          <a href="../system-role/RoleManagement.html" aria-current="page" class="flex items-center gap-2.5 px-3 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">badge</span>
+            <span data-design-text-token="label-lg" class="sidebar-label">角色管理</span>
+          </a>
+          <a href="#menu" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">account_tree</span>
+            <span data-design-text-token="label-lg" class="sidebar-label">菜单管理</span>
+          </a>
+          <a href="#dept" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">corporate_fare</span>
+            <span data-design-text-token="label-lg" class="sidebar-label">部门管理</span>
+          </a>
+        </div>
+
+        <div class="space-y-1">
+          <div class="px-3 py-1">
+            <span data-design-text-token="label-sm" class="sidebar-label font-label text-label-sm text-outline">日志管理</span>
+          </div>
+          <a href="#op-log" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg" class="sidebar-label">操作日志</span>
+          </a>
+          <a href="#login-log" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">login</span>
+            <span data-design-text-token="label-lg" class="sidebar-label">登录日志</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="p-3 border-t border-outline-variant">
+      <div class="px-3 py-2 rounded bg-surface-container-low">
+        <span data-design-text-token="mono-sm" class="sidebar-label font-mono text-mono-sm text-outline block">SUPER_ADMIN</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="h-14 sticky top-0 z-20 bg-surface-container-lowest border-b border-outline-variant px-4 sm:px-6 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <button id="collapse-btn" type="button" aria-label="折叠或展开侧边栏" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+        <div class="flex items-center gap-2 text-on-surface-variant">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">系统管理</span>
+          <span class="text-outline">/</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">角色管理</span>
+        </div>
+      </div>
+
+      <div class="relative">
+        <button id="user-menu-btn" type="button" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded hover:bg-surface-container transition-colors duration-state-change">
+          <div class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md">超</div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface hidden sm:block">超级管理员</span>
+          <span class="material-symbols-outlined text-[18px] text-outline" aria-hidden="true">expand_more</span>
+        </button>
+        <div id="user-menu-dropdown" class="hidden absolute right-0 mt-1.5 w-44 bg-surface-container-lowest border border-outline-variant rounded-md shadow-lg py-1 z-30">
+          <a href="#profile" class="flex items-center gap-2 px-3.5 py-2 text-body-sm text-on-surface hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">account_circle</span>
+            <span data-design-text-token="body-sm">个人中心</span>
+          </a>
+          <div class="my-1 border-t border-outline-variant"></div>
+          <a href="../login/Login.html" class="flex items-center gap-2 px-3.5 py-2 text-body-sm text-error hover:bg-error-container/40">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+            <span data-design-text-token="body-sm">退出登录</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-4 sm:p-page-margin space-y-5 sm:space-y-section max-w-[1440px]">
+      <!-- Search Filter Bar (PRD 4.4: 角色名称、角色编码、状态) -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 sm:p-5">
+        <form class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">角色名称</span>
+            <input type="text" placeholder="请输入角色名称" class="px-3 py-2 rounded border border-outline-variant bg-surface-container-lowest text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">角色编码</span>
+            <input type="text" placeholder="如 HR_SPECIALIST" class="px-3 py-2 rounded border border-outline-variant bg-surface-container-lowest text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">状态</span>
+            <select class="px-3 py-2 rounded border border-outline-variant bg-surface-container-lowest text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              <option value>全部</option>
+              <option value="1">启用</option>
+              <option value="0">停用</option>
+            </select>
+          </label>
+          <div class="flex items-center gap-2.5">
+            <button type="button" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90">
+              <span data-design-text-token="label-lg">查询</span>
+            </button>
+            <button type="reset" class="px-3.5 py-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface-container-low">
+              <span data-design-text-token="label-lg">重置</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Role Table Card -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+        <div class="px-4 sm:px-6 py-4 border-b border-outline-variant flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">角色列表</h1>
+            <span data-design-text-token="label-md" class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label text-label-md tabular-nums">共 4 个角色</span>
+          </div>
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">新增角色</span>
+          </button>
+        </div>
+
+        <!-- COMPONENT: table-interactive -->
+        <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full overflow-x-auto">
+          <table class="w-full min-w-[780px] text-left border-collapse">
+            <thead>
+              <tr class="bg-surface-container-low border-b border-outline-variant">
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">角色名称</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">角色编码</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">排序</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">状态</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">备注</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">创建时间</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant text-right">操作</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr class="hover:bg-surface-container-low/60">
+                <td class="px-4 py-3.5 whitespace-nowrap">
+                  <div class="flex items-center gap-2">
+                    <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface whitespace-nowrap">超级管理员</span>
+                    <span data-design-text-token="label-sm" class="inline-flex items-center whitespace-nowrap shrink-0 px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">内置</span>
+                  </div>
+                </td>
+                <td class="px-4 py-3.5"><code data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary bg-primary-container/40 px-2 py-0.5 rounded-sm">SUPER_ADMIN</code></td>
+                <td class="px-4 py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">1</span></td>
+                <td class="px-4 py-3.5 whitespace-nowrap"><span data-design-text-token="label-md" class="inline-flex items-center whitespace-nowrap gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md"><span class="w-1.5 h-1.5 rounded-full bg-success"></span>启用</span></td>
+                <td class="px-4 py-3.5"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">拥有全部菜单与接口权限，不可删除或停用</span></td>
+                <td class="px-4 py-3.5"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2026-11-01 00:00:00</span></td>
+                <td class="px-4 py-3.5 text-right"><span data-design-text-token="body-sm" class="font-body text-body-sm text-outline">内置超管</span></td>
+              </tr>
+              <tr class="hover:bg-surface-container-low/60">
+                <td class="px-4 py-3.5 whitespace-nowrap">
+                  <div class="flex items-center gap-2">
+                    <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface whitespace-nowrap">普通用户</span>
+                    <span data-design-text-token="label-sm" class="inline-flex items-center whitespace-nowrap shrink-0 px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">内置</span>
+                  </div>
+                </td>
+                <td class="px-4 py-3.5"><code data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface bg-surface-container px-2 py-0.5 rounded-sm">USER</code></td>
+                <td class="px-4 py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">2</span></td>
+                <td class="px-4 py-3.5"><span data-design-text-token="label-md" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md"><span class="w-1.5 h-1.5 rounded-full bg-success"></span>启用</span></td>
+                <td class="px-4 py-3.5"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">默认仅首页与个人中心</span></td>
+                <td class="px-4 py-3.5"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2026-11-01 00:00:00</span></td>
+                <td class="px-4 py-3.5 text-right space-x-3">
+                  <button type="button" class="open-assign-btn text-primary font-label text-label-md hover:underline" data-role="普通用户 (USER)">分配菜单权限</button>
+                  <button type="button" class="text-on-surface-variant font-label text-label-md hover:text-on-surface hover:underline">编辑</button>
+                </td>
+              </tr>
+              <tr class="hover:bg-surface-container-low/60">
+                <td class="px-4 py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md font-medium text-on-surface">人事专员</span></td>
+                <td class="px-4 py-3.5"><code data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface bg-surface-container px-2 py-0.5 rounded-sm">HR_SPECIALIST</code></td>
+                <td class="px-4 py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">3</span></td>
+                <td class="px-4 py-3.5"><span data-design-text-token="label-md" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md"><span class="w-1.5 h-1.5 rounded-full bg-success"></span>启用</span></td>
+                <td class="px-4 py-3.5"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">负责员工账号入离职与部门维护</span></td>
+                <td class="px-4 py-3.5"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2026-11-15 10:20:00</span></td>
+                <td class="px-4 py-3.5 text-right space-x-3">
+                  <button type="button" class="open-assign-btn text-primary font-label text-label-md hover:underline" data-role="人事专员 (HR_SPECIALIST)">分配菜单权限</button>
+                  <button type="button" class="text-on-surface-variant font-label text-label-md hover:text-on-surface hover:underline">编辑</button>
+                  <button type="button" class="text-error font-label text-label-md hover:underline">删除</button>
+                </td>
+              </tr>
+              <tr class="hover:bg-surface-container-low/60">
+                <td class="px-4 py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md font-medium text-on-surface">审计观察员</span></td>
+                <td class="px-4 py-3.5"><code data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface bg-surface-container px-2 py-0.5 rounded-sm">AUDIT_VIEWER</code></td>
+                <td class="px-4 py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">4</span></td>
+                <td class="px-4 py-3.5"><span data-design-text-token="label-md" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-md"><span class="w-1.5 h-1.5 rounded-full bg-error"></span>停用</span></td>
+                <td class="px-4 py-3.5"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">仅查看操作日志与登录日志</span></td>
+                <td class="px-4 py-3.5"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2026-11-22 14:05:12</span></td>
+                <td class="px-4 py-3.5 text-right space-x-3">
+                  <button type="button" class="open-assign-btn text-primary font-label text-label-md hover:underline" data-role="审计观察员 (AUDIT_VIEWER)">分配菜单权限</button>
+                  <button type="button" class="text-on-surface-variant font-label text-label-md hover:text-on-surface hover:underline">编辑</button>
+                  <button type="button" class="text-error font-label text-label-md hover:underline">删除</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Right Slide-over Drawer: Assign Menu & Button Permission Tree (PRD 4.4) -->
+  <div id="assign-drawer-backdrop" class="hidden fixed inset-0 z-40 bg-on-surface/30 flex justify-end">
+    <!-- COMPONENT: drawer-right -->
+    <div data-component-id="drawer-right" data-component-type="drawer" data-component-variant="right" role="dialog" aria-labelledby="assign-drawer-title" class="w-full max-w-lg bg-surface-container-lowest border-l border-outline-variant shadow-xl min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <header class="px-6 py-4 border-b border-outline-variant flex items-center justify-between">
+        <div>
+          <h2 id="assign-drawer-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">分配菜单权限</h2>
+          <p id="assign-role-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">人事专员 (HR_SPECIALIST)</p>
+        </div>
+        <button id="close-assign-drawer" type="button" aria-label="关闭抽屉" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="p-6 space-y-4 flex-1 overflow-y-auto">
+        <div class="rounded border border-outline-variant bg-surface-container-low p-3 flex items-center gap-2">
+          <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">info</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">父子联动：勾选目录或菜单将自动授权其下级按钮；保存后立即清除绑定用户的权限缓存。</span>
+        </div>
+
+        <!-- 3-Level Permission Tree (Directory M -> Menu C -> Button B) -->
+        <div class="border border-outline-variant rounded-md divide-y divide-outline-variant">
+          <div class="p-4 space-y-3">
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="checkbox" checked class="tree-parent rounded border-outline-variant text-primary focus:ring-primary">
+              <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">系统管理</span>
+              <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-label text-label-sm">目录 M</span>
+            </label>
+
+            <div class="pl-6 space-y-3 border-l border-outline-variant ml-2">
+              <div class="space-y-2">
+                <label class="flex items-center gap-2.5 cursor-pointer">
+                  <input type="checkbox" checked class="tree-child rounded border-outline-variant text-primary focus:ring-primary">
+                  <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-on-surface">用户管理</span>
+                  <code data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline">system:user:list</code>
+                </label>
+                <div class="pl-6 flex flex-wrap gap-3">
+                  <label class="flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" checked class="rounded border-outline-variant text-primary focus:ring-primary">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">新增</span>
+                  </label>
+                  <label class="flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" checked class="rounded border-outline-variant text-primary focus:ring-primary">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">编辑</span>
+                  </label>
+                  <label class="flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" checked class="rounded border-outline-variant text-primary focus:ring-primary">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">启用/停用</span>
+                  </label>
+                  <label class="flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" class="rounded border-outline-variant text-primary focus:ring-primary">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">删除</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <label class="flex items-center gap-2.5 cursor-pointer">
+                  <input type="checkbox" checked class="tree-child rounded border-outline-variant text-primary focus:ring-primary">
+                  <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-on-surface">部门管理</span>
+                  <code data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline">system:dept:list</code>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 space-y-2">
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="checkbox" class="rounded border-outline-variant text-primary focus:ring-primary">
+              <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">日志管理</span>
+              <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-label text-label-sm">目录 M</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <footer class="px-6 py-4 border-t border-outline-variant bg-surface-container-low flex items-center justify-end gap-3">
+        <button id="cancel-assign-drawer" type="button" class="px-4 py-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface-container">
+          <span data-design-text-token="label-lg">取消</span>
+        </button>
+        <button id="save-assign-drawer" type="button" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90">
+          <span data-design-text-token="label-lg">保存权限配置</span>
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var closeSidebarBtn = document.getElementById('close-sidebar-btn');
+      var collapseBtn = document.getElementById('collapse-btn');
+      var labels = sidebar.querySelectorAll('.sidebar-label');
+      var userMenuBtn = document.getElementById('user-menu-btn');
+      var userDropdown = document.getElementById('user-menu-dropdown');
+      var assignDrawer = document.getElementById('assign-drawer-backdrop');
+      var roleSubtitle = document.getElementById('assign-role-subtitle');
+
+      function closeMobileDrawer() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+
+      collapseBtn.addEventListener('click', function () {
+        if (window.innerWidth < 1024) {
+          var isOpen = !sidebar.classList.contains('-translate-x-full');
+          sidebar.classList.toggle('-translate-x-full', isOpen);
+          backdrop.classList.toggle('hidden', isOpen);
+        } else {
+          var collapsed = sidebar.classList.contains('w-16');
+          sidebar.classList.toggle('w-60', collapsed);
+          sidebar.classList.toggle('w-16', !collapsed);
+          labels.forEach(function (el) { el.classList.toggle('hidden', !collapsed); });
+        }
+      });
+
+      if (closeSidebarBtn) closeSidebarBtn.addEventListener('click', closeMobileDrawer);
+      if (backdrop) backdrop.addEventListener('click', closeMobileDrawer);
+
+      userMenuBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        userDropdown.classList.toggle('hidden');
+      });
+      document.addEventListener('click', function () { userDropdown.classList.add('hidden'); });
+
+      document.querySelectorAll('.open-assign-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          roleSubtitle.textContent = btn.getAttribute('data-role');
+          assignDrawer.classList.remove('hidden');
+        });
+      });
+      ['close-assign-drawer', 'cancel-assign-drawer', 'save-assign-drawer'].forEach(function (id) {
+        document.getElementById(id).addEventListener('click', function () {
+          assignDrawer.classList.add('hidden');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

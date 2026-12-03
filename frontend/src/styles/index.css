@@ -1,0 +1,437 @@
+/* ==========================================================================
+   enterprise-admin — Prototype 风格（方案 2：回原型 + 有限优化）
+   主色 #0037B0，浅色侧边栏，白色圆角卡片，Wix Madefor / Instrument Sans。
+   优化：焦点可见、touch-action、按钮防换行、状态语义、数字对齐。
+   ========================================================================== */
+:root {
+  --ea-primary: #0037b0;
+  --ea-on-primary: #ffffff;
+  --ea-primary-container: #dce1ff;
+  --ea-on-primary-container: #001551;
+  --ea-secondary: #3f6a00;
+  --ea-secondary-container: #d2ff9c;
+  --ea-on-secondary-container: #0f2000;
+
+  --ea-background: #f4f4f5;
+  --ea-surface: #ffffff;
+  --ea-surface-low: #fafafa;
+  --ea-border: #e4e4e7;
+  --ea-border-strong: #d4d4d8;
+  --ea-text: #18181b;
+  --ea-text-secondary: #52525b;
+  --ea-outline: #71717a;
+
+  --ea-success: #15803d;
+  --ea-success-container: #dcfce7;
+  --ea-on-success-container: #14532d;
+  --ea-warning: #b45309;
+  --ea-warning-container: #fef3c7;
+  --ea-on-warning-container: #78350f;
+  --ea-error: #ba1a1a;
+  --ea-error-container: #ffdad6;
+  --ea-on-error-container: #410002;
+
+  --ea-radius: 10px;
+  --ea-radius-sm: 6px;
+
+  --el-color-primary: #0037b0;
+  --el-color-primary-light-3: #4d6cc4;
+  --el-color-primary-light-5: #8097d4;
+  --el-color-primary-light-7: #b3c2e6;
+  --el-color-primary-light-8: #ccd6ee;
+  --el-color-primary-light-9: #e6ebf7;
+  --el-color-primary-dark-2: #002c8d;
+  --el-border-radius-base: 6px;
+  --el-font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --el-text-color-primary: #18181b;
+  --el-text-color-regular: #52525b;
+  --el-text-color-secondary: #71717a;
+  --el-border-color: #e4e4e7;
+  --el-border-color-light: #e4e4e7;
+  --el-border-color-lighter: #eeeef0;
+  --el-fill-color-blank: #ffffff;
+  --el-bg-color: #ffffff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  color: var(--ea-text);
+  background-color: var(--ea-background);
+  font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-family: 'Wix Madefor Display', 'Instrument Sans', sans-serif;
+  font-weight: 600;
+}
+
+code,
+.mono {
+  font-family: 'Red Hat Mono', 'SFMono-Regular', Consolas, monospace;
+}
+
+::selection {
+  background-color: var(--ea-primary);
+  color: #ffffff;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ea-primary);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   通用卡片与标签
+   -------------------------------------------------------------------------- */
+.surface-card {
+  background-color: var(--ea-surface);
+  border: 1px solid var(--ea-border);
+  border-radius: var(--ea-radius);
+}
+
+.count-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background-color: var(--ea-background);
+  color: var(--ea-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  user-select: none;
+  appearance: none;
+  transition: opacity 0.15s ease;
+}
+
+.status-pill:hover {
+  opacity: 0.82;
+}
+
+.status-pill .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.status-pill.is-enabled {
+  background-color: var(--ea-success-container);
+  color: var(--ea-on-success-container);
+}
+
+.status-pill.is-disabled {
+  background-color: var(--ea-error-container);
+  color: var(--ea-on-error-container);
+}
+
+.status-pill.is-static {
+  cursor: default;
+}
+
+.status-pill.is-static:hover,
+.status-pill:disabled:hover {
+  opacity: 1;
+}
+
+.status-pill:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  background-color: var(--ea-background);
+  color: var(--ea-text);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tag-pill.is-primary {
+  background-color: var(--ea-primary-container);
+  color: var(--ea-on-primary-container);
+}
+
+.code-chip {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background-color: var(--ea-background);
+  color: var(--ea-text);
+  font-family: 'Red Hat Mono', Consolas, monospace;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.code-chip.is-primary {
+  background-color: rgba(220, 225, 255, 0.5);
+  color: var(--ea-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Element Plus
+   -------------------------------------------------------------------------- */
+.el-button {
+  font-family: inherit;
+  font-weight: 500;
+  border-radius: var(--ea-radius-sm);
+  white-space: nowrap;
+}
+
+.el-button--primary {
+  --el-button-bg-color: var(--ea-primary);
+  --el-button-border-color: var(--ea-primary);
+  --el-button-text-color: #ffffff;
+  --el-button-hover-bg-color: #002f9a;
+  --el-button-hover-border-color: #002f9a;
+  --el-button-active-bg-color: #00247a;
+  --el-button-active-border-color: #00247a;
+}
+
+.el-button--default {
+  --el-button-bg-color: #ffffff;
+  --el-button-border-color: var(--ea-border);
+  --el-button-text-color: var(--ea-text);
+  --el-button-hover-bg-color: var(--ea-surface-low);
+  --el-button-hover-border-color: var(--ea-border-strong);
+  --el-button-hover-text-color: var(--ea-text);
+}
+
+.el-button.is-link {
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.el-input__wrapper,
+.el-textarea__inner {
+  border-radius: var(--ea-radius-sm);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 1px var(--ea-border) inset;
+}
+
+.el-input__wrapper:hover,
+.el-textarea__inner:hover {
+  box-shadow: 0 0 0 1px var(--ea-border-strong) inset;
+}
+
+.el-input__wrapper.is-focus,
+.el-textarea__inner:focus {
+  box-shadow:
+    0 0 0 1px var(--ea-primary) inset,
+    0 0 0 3px rgba(0, 55, 176, 0.12);
+}
+
+.el-select__wrapper {
+  min-height: 34px;
+  border-radius: var(--ea-radius-sm);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 1px var(--ea-border) inset;
+}
+
+.el-select__wrapper.is-focused {
+  box-shadow:
+    0 0 0 1px var(--ea-primary) inset,
+    0 0 0 3px rgba(0, 55, 176, 0.12);
+}
+
+.el-table {
+  --el-table-border-color: var(--ea-border);
+  --el-table-header-bg-color: var(--ea-surface-low);
+  --el-table-row-hover-bg-color: var(--ea-surface-low);
+  --el-table-text-color: var(--ea-text);
+  --el-table-header-text-color: var(--ea-text-secondary);
+  font-family: inherit;
+  background-color: transparent;
+}
+
+.el-table th.el-table__cell {
+  padding: 12px 16px;
+  background-color: var(--ea-surface-low);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  border-top: none;
+  border-bottom: 1px solid var(--ea-border);
+}
+
+.el-table td.el-table__cell {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--ea-border);
+}
+
+.el-table__inner-wrapper::before {
+  display: none;
+}
+
+.el-table .el-table__row:hover > td.el-table__cell {
+  background-color: var(--ea-surface-low) !important;
+}
+
+.el-table .cell {
+  overflow-wrap: anywhere;
+}
+
+.el-pagination {
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.el-pagination button,
+.el-pager li {
+  min-width: 30px;
+  height: 30px;
+  margin: 0 3px;
+  border: 1px solid var(--ea-border);
+  border-radius: 6px;
+  background-color: #ffffff;
+  font-size: 12px;
+  line-height: 28px;
+}
+
+.el-pager li.is-active {
+  background-color: var(--ea-primary);
+  border-color: var(--ea-primary);
+  color: #ffffff;
+}
+
+.el-dialog {
+  border-radius: var(--ea-radius);
+}
+
+.el-dialog__header {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--ea-border);
+}
+
+.el-dialog__title {
+  font-family: 'Wix Madefor Display', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ea-text);
+}
+
+.el-dialog__body {
+  padding: 20px 24px;
+}
+
+.el-dialog__footer {
+  padding: 14px 24px;
+  border-top: 1px solid var(--ea-border);
+}
+
+.el-drawer {
+  --el-drawer-padding-primary: 0;
+}
+
+.el-drawer__header {
+  margin-bottom: 0;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--ea-border);
+}
+
+.el-drawer__body {
+  padding: 0;
+}
+
+.el-drawer__footer {
+  padding: 14px 24px;
+  border-top: 1px solid var(--ea-border);
+  background-color: var(--ea-surface-low);
+}
+
+.el-message-box {
+  border-radius: var(--ea-radius);
+}
+
+.el-dropdown-menu__item {
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.el-checkbox__inner,
+.el-radio__inner {
+  border-color: var(--ea-border-strong);
+}
+
+/* --------------------------------------------------------------------------
+   动效
+   -------------------------------------------------------------------------- */
+@keyframes ea-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.app-main > * {
+  animation: ea-page-in 0.32s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -30,6 +30,10 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-aop</artifactId>
+        </dependency>
 
         <!-- MyBatis-Plus：Spring Boot 3 专用 starter（Jakarta 命名空间） -->
         <dependency>
@@ -114,6 +118,7 @@
                     <source>17</source>
                     <target>17</target>
                     <encoding>UTF-8</encoding>
+                    <parameters>true</parameters>
                 </configuration>
             </plugin>
             <plugin>
@@ -121,8 +126,7 @@
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <version>${spring-boot.version}</version>
                 <configuration>
-                    <mainClass>com.example.enterpriseadmin.EnterpriseAdminApplication</mainClass>
-                    <skip>true</skip>
+                    <mainClass>com.enterprise.admin.EnterpriseAdminApplication</mainClass>
                 </configuration>
                 <executions>
                     <execution>

@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 — enterprise-admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0037B0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#001551',
+        'secondary': '#3F6A00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D2FF9C',
+        'on-secondary-container': '#0F2000',
+        'tertiary': '#7F2500',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDBCF',
+        'on-tertiary-container': '#390C00',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'background': '#F4F4F5',
+        'on-background': '#18181B',
+        'surface': '#F4F4F5',
+        'surface-dim': '#E4E4E7',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FAFAFA',
+        'surface-container': '#F4F4F5',
+        'surface-container-high': '#E4E4E7',
+        'surface-container-highest': '#D4D4D8',
+        'on-surface': '#18181B',
+        'surface-variant': '#E4E4E7',
+        'on-surface-variant': '#52525B',
+        'outline': '#71717A',
+        'outline-variant': '#E4E4E7',
+        'inverse-surface': '#27272A',
+        'inverse-on-surface': '#FAFAFA',
+        'inverse-primary': '#B7C4FF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <main class="min-h-[1024px] flex-1 grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Brand & Security Context Panel -->
+    <section class="hidden lg:flex lg:col-span-5 bg-inverse-surface text-inverse-on-surface p-gutter-xl flex-col justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded bg-primary flex items-center justify-center text-on-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">admin_panel_settings</span>
+        </div>
+        <div>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-inverse-on-surface block">enterprise-admin</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-surface-container-highest">中小企业通用后台管理系统</span>
+        </div>
+      </div>
+
+      <div class="space-y-6 max-w-md">
+        <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-inverse-on-surface text-balance">
+          组织、权限与审计，<br>开箱即用。
+        </h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-surface-dim text-pretty">
+          统一账号认证与 RBAC 菜单按钮级权限控制，覆盖部门组织架构与全链路操作、登录审计日志。
+        </p>
+
+        <div class="pt-4 border-t border-outline/30 grid grid-cols-2 gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-1.5 text-inverse-primary">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">RBAC 细粒度权限</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-surface-container-highest">菜单、按钮与接口三重校验</p>
+          </div>
+          <div class="space-y-1">
+            <div class="flex items-center gap-1.5 text-inverse-primary">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">history</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">全链路审计留痕</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-surface-container-highest">敏感参数自动脱敏，90 天可溯</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="flex items-center justify-between text-surface-container-highest">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">v1.0 · Single-Tenant</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">JWT + Redis 会话校验</span>
+      </footer>
+    </section>
+
+    <!-- Right Centered Login Card -->
+    <section class="lg:col-span-7 flex items-center justify-center p-4 sm:p-gutter-lg bg-surface">
+      <div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-md p-6 sm:p-gutter-xl space-y-6">
+        <div class="space-y-1.5">
+          <div class="flex lg:hidden items-center gap-2 mb-4">
+            <div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+            </div>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">enterprise-admin</span>
+          </div>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">登录后台管理系统</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">请输入管理员或内部员工账号密码</p>
+        </div>
+
+        <!-- Inline Error Banner (hidden by default, shown on validation/lockout) -->
+        <div id="login-alert" role="alert" class="hidden rounded border border-error/30 bg-error-container px-3.5 py-2.5 flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-[18px] text-error mt-0.5 shrink-0" aria-hidden="true">error</span>
+          <div class="space-y-0.5">
+            <p id="login-alert-text" data-design-text-token="body-sm" class="font-body text-body-sm text-on-error-container">账号或密码错误</p>
+          </div>
+        </div>
+
+        <form id="login-form" class="space-y-4" novalidate>
+          <!-- COMPONENT: input-field-icon -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">用户名 <span class="text-error">*</span></span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-outline absolute left-3 pointer-events-none" aria-hidden="true">person</span>
+              <input id="username" name="username" type="text" value="admin" autocomplete="username" placeholder="4~20 位字母、数字或下划线" class="w-full pl-9 pr-3 py-2 rounded border border-outline-variant bg-surface-container-lowest text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            </div>
+          </label>
+
+          <!-- Password Field -->
+          <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">密码 <span class="text-error">*</span></span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-outline absolute left-3 pointer-events-none" aria-hidden="true">lock</span>
+              <input id="password" name="password" type="password" value="Admin1234" autocomplete="current-password" placeholder="8~20 位，包含字母和数字" class="w-full pl-9 pr-10 py-2 rounded border border-outline-variant bg-surface-container-lowest text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              <button id="toggle-password" type="button" aria-label="显示或隐藏密码" class="absolute right-2.5 text-outline hover:text-on-surface p-1 rounded">
+                <span id="toggle-password-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <!-- Optional Captcha Row (Reserved per PRD 4.1) -->
+          <div class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">图形验证码</span>
+            <div class="flex items-center gap-3">
+              <input id="captcha" name="captchaCode" type="text" placeholder="请输入右侧字符" class="min-w-0 flex-1 px-3 py-2 rounded border border-outline-variant bg-surface-container-lowest text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              <button type="button" title="点击刷新验证码" class="h-10 px-4 shrink-0 rounded border border-outline-variant bg-surface-container-low font-mono text-mono-md text-primary tracking-widest select-none hover:bg-surface-container transition-colors duration-state-change">
+                7K9P
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-opacity duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">登录系统</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="pt-4 border-t border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-on-surface-variant">
+          <div class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px] text-outline shrink-0" aria-hidden="true">shield_lock</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">连续失败 5 次将锁定 10 分钟</span>
+          </div>
+          <button id="demo-error-btn" type="button" class="self-start sm:self-auto font-label text-label-md text-primary hover:underline">
+            预览锁定提示
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var pwdInput = document.getElementById('password');
+      var toggleBtn = document.getElementById('toggle-password');
+      var toggleIcon = document.getElementById('toggle-password-icon');
+      var form = document.getElementById('login-form');
+      var alertBox = document.getElementById('login-alert');
+      var alertText = document.getElementById('login-alert-text');
+      var demoErrBtn = document.getElementById('demo-error-btn');
+
+      toggleBtn.addEventListener('click', function () {
+        var isPwd = pwdInput.type === 'password';
+        pwdInput.type = isPwd ? 'text' : 'password';
+        toggleIcon.textContent = isPwd ? 'visibility_off' : 'visibility';
+      });
+
+      demoErrBtn.addEventListener('click', function () {
+        alertBox.classList.remove('hidden');
+        alertText.textContent = '尝试次数过多，请 10 分钟后再试（已记录本次登录失败日志）';
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var user = document.getElementById('username').value.trim();
+        var pass = pwdInput.value;
+        if (!user || pass.length < 8 || pass.length > 20) {
+          alertBox.classList.remove('hidden');
+          alertText.textContent = '请输入有效的用户名与 8~20 位密码';
+          return;
+        }
+        alertBox.classList.add('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

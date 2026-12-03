@@ -21,3 +21,13 @@ mybatis-plus:
 
 knife4j:
   enable: true
+
+jwt:
+  # 生产环境必须通过 JWT_SECRET 环境变量注入，长度不少于 32 字节
+  secret: ${JWT_SECRET:enterprise-admin-dev-secret-key-0123456789abcdef}
+  # token 有效期（秒），默认 24 小时
+  expire-seconds: ${JWT_EXPIRE_SECONDS:86400}
+
+captcha:
+  # 是否强制登录必须携带图形验证码
+  enabled: ${CAPTCHA_ENABLED:false}

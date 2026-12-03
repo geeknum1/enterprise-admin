@@ -15,7 +15,7 @@
 本文档在以下三点上覆盖 PRD 的旧口径，后续代码以本文为准：
 
 1. 统一返回成功码由 `0` 改为 **`200`**，字段名为 `code` / `message` / `data`。
-2. 一期**不引入 Redis**。登录态校验使用 JWT + 数据库 `token_version` 字段；登录失败锁定通过查询登录日志实现。
+2. 一期**不引入 Redis**。登录态校验使用 JWT + 数据库 `token_version` 字段；登录失败锁定通过查询登录日志实现
 3. 前端通过 Nginx 与后端同源部署（`/api` 反向代理），生产环境不依赖 CORS；开发环境使用 Vite 代理。
 
 ---
@@ -54,7 +54,7 @@
 1. 浏览器请求 `https://admin.example.com/system/user`。
 2. OpenResty 找不到对应静态文件，`try_files` 回退到 `index.html`。
 3. 前端 Vue Router 接管路由，路由守卫检查本地 token。
-4. 无 token → 跳转 `/login`；有 token → 调用 `/api/auth/user-info` 拉取用户、权限、菜单，注册动态路由后渲染页面。
+4. 无 token → 跳转 `/login`；有 token → 调用 `/api/auth/user-info` 拉取用户、权限、菜单，注册动态路由后渲染页面
 
 **接口请求**
 

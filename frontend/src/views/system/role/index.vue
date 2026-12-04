@@ -661,9 +661,13 @@ onMounted(loadList)
 }
 
 .role-name {
+  min-width: 0;
+  overflow: hidden;
   color: var(--ea-text);
   font-size: 14px;
   font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .built-in-tag {
@@ -675,6 +679,8 @@ onMounted(loadList)
   color: var(--ea-text-secondary);
   font-size: 11px;
   font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .built-in-tag.is-primary {
